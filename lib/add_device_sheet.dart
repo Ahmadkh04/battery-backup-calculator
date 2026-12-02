@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'device.dart';
 
-// Pop-up where the user chooses one or more devices
 class AddDeviceSheet extends StatefulWidget {
   const AddDeviceSheet({super.key});
 
@@ -21,7 +20,6 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
     List<Device> result = [];
     result.addAll(selected);
 
-    // the user's own device (optional)
     String name = nameController.text;
     double? watts = double.tryParse(wattsController.text);
     if (name != '') {
@@ -41,7 +39,6 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
       return;
     }
 
-    // close the pop-up and send the devices back to page 2
     Navigator.pop(context, result);
   }
 
@@ -52,7 +49,6 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
         left: 16,
         right: 16,
         top: 16,
-        // move up when the keyboard is open
         bottom: MediaQuery.of(context).viewInsets.bottom + 16,
       ),
       child: SingleChildScrollView(
@@ -68,7 +64,6 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
                 style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 16),
 
-            // a chip for each common device
             Wrap(
               spacing: 8,
               runSpacing: 8,

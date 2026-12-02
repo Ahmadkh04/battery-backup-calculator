@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// A device connected to the battery, like a router or a laptop
 class Device {
   String name;
   double watts;
@@ -9,13 +8,11 @@ class Device {
 
   Device(this.name, this.watts, this.icon, {this.quantity = 1});
 
-  // power of all the units together
   double totalWatts() {
     return watts * quantity;
   }
 }
 
-// List of common devices shown in the "Add devices" pop-up
 List<Device> commonDevices() {
   return [
     Device('Router', 10, Icons.wifi),

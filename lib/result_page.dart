@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'device.dart';
 
-// Calculates the backup time in hours.
-// Formula: (Ah x V x DoD x 0.9) / total watts
 double calculateHours(
     double ah, double volts, bool isLithium, List<Device> devices) {
   double totalWatts = 0;
@@ -11,7 +9,6 @@ double calculateHours(
   }
   if (totalWatts == 0) return 0;
 
-  // DoD: how much of the battery we can use
   double dod;
   if (isLithium) {
     dod = 0.8;
@@ -19,12 +16,11 @@ double calculateHours(
     dod = 0.5;
   }
 
-  double efficiency = 0.9; // the inverter loses 10%
-  double energy = ah * volts * dod * efficiency; // usable watt-hours
+  double efficiency = 0.9;
+  double energy = ah * volts * dod * efficiency;
   return energy / totalWatts;
 }
 
-// Page 3: shows the result
 class ResultPage extends StatelessWidget {
   final double ah;
   final double volts;
@@ -43,7 +39,6 @@ class ResultPage extends StatelessWidget {
   Widget build(BuildContext context) {
     double hours = calculateHours(ah, volts, isLithium, devices);
 
-    // change hours to "X h Y min"
     int totalMinutes = (hours * 60).round();
     int h = totalMinutes ~/ 60;
     int m = totalMinutes % 60;
@@ -53,7 +48,6 @@ class ResultPage extends StatelessWidget {
       totalWatts = totalWatts + d.totalWatts();
     }
 
-    // choose the colour and the message
     Color color;
     String message;
     if (hours >= 6) {
@@ -67,7 +61,6 @@ class ResultPage extends StatelessWidget {
       message = 'Too much load! Remove some devices';
     }
 
-    // the bar is full at 12 hours
     double bar = hours / 12;
     if (bar > 1) bar = 1;
 
@@ -90,7 +83,6 @@ class ResultPage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
 
-          // result card
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -130,7 +122,6 @@ class ResultPage extends StatelessWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
 
-          // percentage of each device
           for (Device d in devices)
             Card(
               child: ListTile(
@@ -154,7 +145,6 @@ class ResultPage extends StatelessWidget {
             Expanded(
               child: OutlinedButton(
                 onPressed: () {
-                  // back to page 2
                   Navigator.pop(context);
                 },
                 style: OutlinedButton.styleFrom(
@@ -166,7 +156,6 @@ class ResultPage extends StatelessWidget {
             Expanded(
               child: ElevatedButton(
                 onPressed: () {
-                  // back to page 1
                   Navigator.popUntil(context, (route) => route.isFirst);
                 },
                 style: ElevatedButton.styleFrom(

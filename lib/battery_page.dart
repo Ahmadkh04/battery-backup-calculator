@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'devices_page.dart';
 
-// Page 1: the user enters the battery information
 class BatteryPage extends StatefulWidget {
   const BatteryPage({super.key});
 
@@ -19,7 +18,6 @@ class _BatteryPageState extends State<BatteryPage> {
     double? ah = double.tryParse(ahController.text);
     double? volts = double.tryParse(voltsController.text);
 
-    // check the inputs
     if (ah == null || ah <= 0) {
       setState(() {
         errorText = 'Please enter the battery capacity (Ah)';
@@ -37,7 +35,6 @@ class _BatteryPageState extends State<BatteryPage> {
       errorText = '';
     });
 
-    // open page 2 and send the battery information
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -81,7 +78,6 @@ class _BatteryPageState extends State<BatteryPage> {
             ),
             const SizedBox(height: 24),
 
-            // battery capacity
             TextField(
               controller: ahController,
               keyboardType: TextInputType.number,
@@ -93,7 +89,6 @@ class _BatteryPageState extends State<BatteryPage> {
             ),
             const SizedBox(height: 16),
 
-            // battery voltage
             TextField(
               controller: voltsController,
               keyboardType: TextInputType.number,
@@ -105,7 +100,6 @@ class _BatteryPageState extends State<BatteryPage> {
             ),
             const SizedBox(height: 16),
 
-            // battery type
             const Text('Battery type', style: TextStyle(fontSize: 16)),
             const SizedBox(height: 8),
             Row(
@@ -132,7 +126,6 @@ class _BatteryPageState extends State<BatteryPage> {
               ],
             ),
 
-            // error message
             if (errorText != '')
               Padding(
                 padding: const EdgeInsets.only(top: 16),
@@ -142,7 +135,6 @@ class _BatteryPageState extends State<BatteryPage> {
         ),
       ),
 
-      // button at the bottom
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
         child: ElevatedButton(

@@ -3,7 +3,6 @@ import 'device.dart';
 import 'add_device_sheet.dart';
 import 'result_page.dart';
 
-// Page 2: the user adds the devices connected to the battery
 class DevicesPage extends StatefulWidget {
   final double ah;
   final double volts;
@@ -23,7 +22,6 @@ class DevicesPage extends StatefulWidget {
 class _DevicesPageState extends State<DevicesPage> {
   List<Device> devices = [];
 
-  // total power of all devices
   double totalWatts() {
     double total = 0;
     for (Device d in devices) {
@@ -32,7 +30,6 @@ class _DevicesPageState extends State<DevicesPage> {
     return total;
   }
 
-  // open the pop-up to choose devices
   void openAddDevices() async {
     List<Device>? chosen = await showModalBottomSheet(
       context: context,
@@ -44,7 +41,6 @@ class _DevicesPageState extends State<DevicesPage> {
 
     setState(() {
       for (Device newDevice in chosen) {
-        // if the device is already in the list, add 1 to its quantity
         bool found = false;
         for (Device d in devices) {
           if (d.name == newDevice.name) {
@@ -96,7 +92,6 @@ class _DevicesPageState extends State<DevicesPage> {
           ),
           const SizedBox(height: 16),
 
-          // the battery chosen on page 1
           Card(
             child: ListTile(
               leading: const Icon(Icons.battery_full, color: Colors.green),
@@ -127,7 +122,6 @@ class _DevicesPageState extends State<DevicesPage> {
               ),
             ),
 
-          // one card for each device
           for (int i = 0; i < devices.length; i++)
             Card(
               child: ListTile(
@@ -178,11 +172,9 @@ class _DevicesPageState extends State<DevicesPage> {
         ],
       ),
 
-      // button at the bottom
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
         child: ElevatedButton(
-          // the button is disabled when there are no devices
           onPressed: devices.isEmpty ? null : goToResult,
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.green,
